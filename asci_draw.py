@@ -6,7 +6,6 @@ A command-line tool to draw ASCII art images to the terminal.
 
 import argparse
 import sys
-import os
 
 
 def read_ascii_file(filepath):
@@ -25,7 +24,8 @@ def read_ascii_file(filepath):
 def draw_rectangle(width, height, char='*'):
     """Generate a rectangle ASCII art."""
     if width < 2 or height < 2:
-        return "Error: Width and height must be at least 2"
+        print("Error: Width and height must be at least 2", file=sys.stderr)
+        return None
     
     lines = []
     # Top border
@@ -42,7 +42,8 @@ def draw_rectangle(width, height, char='*'):
 def draw_triangle(size, char='*'):
     """Generate a triangle ASCII art."""
     if size < 1:
-        return "Error: Size must be at least 1"
+        print("Error: Size must be at least 1", file=sys.stderr)
+        return None
     
     lines = []
     for i in range(size):
@@ -56,7 +57,8 @@ def draw_triangle(size, char='*'):
 def draw_diamond(size, char='*'):
     """Generate a diamond ASCII art."""
     if size < 1:
-        return "Error: Size must be at least 1"
+        print("Error: Size must be at least 1", file=sys.stderr)
+        return None
     
     lines = []
     # Top half including middle
@@ -119,13 +121,19 @@ Examples:
     # Process shape generation
     if args.rectangle:
         width, height = args.rectangle
-        print(draw_rectangle(width, height, args.char))
+        result = draw_rectangle(width, height, args.char)
+        if result:
+            print(result)
     
     if args.triangle:
-        print(draw_triangle(args.triangle, args.char))
+        result = draw_triangle(args.triangle, args.char)
+        if result:
+            print(result)
     
     if args.diamond:
-        print(draw_diamond(args.diamond, args.char))
+        result = draw_diamond(args.diamond, args.char)
+        if result:
+            print(result)
 
 
 if __name__ == '__main__':
